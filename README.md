@@ -2,6 +2,8 @@
 
 A deterministic, **Zero-LLM Computer Vision diagnostic pipeline** built with Python, OpenCV, and Streamlit to detect high-density thoracic opacity anomalies and generate visual heatmaps with automated severity metrics.
 
+---
+
 ## 🚀 Key Features
 
 - **Automated Preprocessing (`src/preprocessor.py`):** Normalizes chest radiographs, enhances contrast (CLAHE), and isolates lung fields.
@@ -14,29 +16,47 @@ A deterministic, **Zero-LLM Computer Vision diagnostic pipeline** built with Pyt
 
 - **Automated Test Suite (`tests/test_pipeline.py`):** End-to-end Pytest verification ensuring pipeline accuracy and schema integrity.
 
+---
+
 ## 📁 Project Structure
 ```text
 med-xray-anomaly-heatmap/
 ├── assets/
-│   └── med_xray.mp4                      # Synchronized demo video
+│   ├── home_dashboard.png          # Streamlit interactive welcome UI
+│   ├── analysis_heatmap.png        # 3-Panel diagnostic heatmap dashboard
+│   └── cli_proof.png               # CLI batch diagnostic execution proof
 ├── data/
-│   └── outputs/
-│       └── report_Pneumonia_x-ray.png    # Generated 3-panel diagnostic report
-├── sample_images/
-│   └── Pneumonia_x-ray.jpg               # Sample chest X-ray scan
+│   ├── outputs/
+│   │   └── report_Pneumonia_x-ray.png  # Generated 3-panel diagnostic report
+│   └── sample_images/
+│       └── Pneumonia_x-ray.jpg     # Sample chest X-ray scan
 ├── src/
 │   ├── __init__.py
-│   ├── analyzer.py                       # Opacity detection & severity scoring
-│   ├── preprocessor.py                   # Image normalization & contrast enhancement
-│   └── visualizer.py                     # Heatmap overlay generation
+│   ├── analyzer.py                 # Opacity detection & severity scoring
+│   ├── preprocessor.py             # Image normalization & contrast enhancement
+│   └── visualizer.py               # Heatmap overlay generation
 ├── tests/
-│   └── test_pipeline.py                  # Automated Pytest validation
+│   └── test_pipeline.py            # Automated unit test suite
 ├── .gitignore
-├── app.py                                # Streamlit interactive 3-panel UI
+├── app.py                          # Streamlit interactive 3-panel UI
 ├── README.md
-├── requirements.txt                      # Python dependencies
-└── run_agent.py                          # CLI diagnostic execution agent
+├── requirements.txt                # Python dependencies
+└── run_agent.py                    # CLI diagnostic execution agent
 ```
+---
+
+## 📸 Visual Execution & Diagnostic Proof
+
+### 1. Streamlit Interactive Control Panel & Heatmap Analysis
+![Home Dashboard](assets/home_dashboard.png)
+![3-Panel Heatmap Analysis](assets/analysis_heatmap.png)
+
+### 2. CLI Batch Diagnostic Execution & Generated Report
+![CLI Execution Proof](assets/cli_proof.png)
+![Generated Diagnostic Report](data/outputs/report_Pneumonia_x-ray.png)
+
+---
+
 ## 🛠️ How to Run
 
 ### 1. Activate virtual environment & install dependencies:
